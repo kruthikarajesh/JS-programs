@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mouse & Keyboard Events</title>
+</head>
+<body>
+
+<h2 id="heading">Event Demo</h2>
+<p id="mouseInfo">Move or click your mouse inside this box</p>
+<p id="keyInfo">Press any key on your keyboard</p>
+
+<div id="mouseBox" style="width:300px;height:150px;border:2px solid black;margin-top:10px;text-align:center;line-height:150px;">
+  Mouse Area
+</div>
+
+<input type="text" id="inputBox" placeholder="Type here" style="margin-top:10px;">
+
+<script>
+  // Mouse Events
+  var box = document.getElementById("mouseBox");
+
+  box.addEventListener("click", function(event){
+    document.getElementById("mouseInfo").innerHTML = 
+      "Mouse Clicked! Button: " + event.button + ", X: " + event.clientX + ", Y: " + event.clientY;
+  });
+
+  box.addEventListener("mousemove", function(event){
+    document.getElementById("mouseInfo").innerHTML = 
+      "Mouse Moving! X: " + event.clientX + ", Y: " + event.clientY;
+  });
+
+  box.addEventListener("mouseover", function(event){
+    box.style.backgroundColor = "lightblue";
+  });
+
+  box.addEventListener("mouseout", function(event){
+    box.style.backgroundColor = "white";
+  });
+
+  // Keyboard Events
+  var input = document.getElementById("inputBox");
+
+  input.addEventListener("keydown", function(event){
+    document.getElementById("keyInfo").innerHTML = 
+      "Key Down: " + event.key + ", Code: " + event.code + ", Ctrl: " + event.ctrlKey + ", Shift: " + event.shiftKey + ", Alt: " + event.altKey;
+  });
+
+  input.addEventListener("keyup", function(event){
+    document.getElementById("keyInfo").innerHTML = 
+      "Key Up: " + event.key + ", Code: " + event.code;
+  });
+</script>
+
+</body>
+</html>
